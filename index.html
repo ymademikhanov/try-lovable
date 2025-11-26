@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Cooldown Checker - Trading 212</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Stock Cooldown Checker</h1>
+            <p class="subtitle">Track your 30-day insider trading cooldown period</p>
+        </header>
+
+        <div class="add-stock-section">
+            <h2>Add Stock Purchase</h2>
+            <form id="addStockForm">
+                <div class="form-group">
+                    <label for="ticker">Stock Ticker:</label>
+                    <input type="text" id="ticker" placeholder="e.g., AAPL" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="shares">Number of Shares:</label>
+                    <input type="number" id="shares" min="0.01" step="0.01" placeholder="e.g., 10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="purchaseDate">Purchase Date:</label>
+                    <input type="date" id="purchaseDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="purchasePrice">Purchase Price (optional):</label>
+                    <input type="number" id="purchasePrice" min="0" step="0.01" placeholder="e.g., 150.50">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Stock</button>
+            </form>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>Total Positions</h3>
+                <p class="stat-value" id="totalPositions">0</p>
+            </div>
+            <div class="stat-card tradeable">
+                <h3>Tradeable Now</h3>
+                <p class="stat-value" id="tradeableCount">0</p>
+            </div>
+            <div class="stat-card locked">
+                <h3>In Cooldown</h3>
+                <p class="stat-value" id="lockedCount">0</p>
+            </div>
+        </div>
+
+        <div class="stocks-section">
+            <div class="section-header">
+                <h2>Your Stock Positions</h2>
+                <button id="clearAllBtn" class="btn btn-danger">Clear All</button>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="tradeable">Tradeable</button>
+                <button class="tab-btn" data-filter="locked">In Cooldown</button>
+            </div>
+
+            <div id="stocksList" class="stocks-list">
+                <p class="empty-state">No stock positions yet. Add your first purchase above!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
